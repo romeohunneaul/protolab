@@ -31,11 +31,11 @@ repo. Diverging changes how a block works, not only how it is arranged.
 - **References**, required when a Mobbin tool is available (`search_screens`, `search_sections`,
   `search_flows`): search the block's role, keep two or three products that solve it differently,
   and take the pattern names from them. Each approach says which reference it borrows from.
-  Without the tool, say so and use the standard names of `/protolab create` (the Blocks table).
+  Without the tool, say so and use the standard names of `/design-prototype create` (the Blocks table).
 - **In place**: when the block belongs to a page of the app, the proto renders that page around it
   with the host's components (its header, its navigation, the neighbouring blocks) and a real
   density of data. A block alone on an empty page looks right in every approach. When the data is
-  thin, add a scenario first (`/protolab scenarios`); the existing scenarios apply inside each
+  thin, add a scenario first (`/design-prototype scenarios`); the existing scenarios apply inside each
   approach.
 
 Ask (`AskUserQuestion`) only when the user's words leave the block itself ambiguous. The
@@ -43,7 +43,7 @@ directions are yours to propose: say them, then build.
 
 ## 2. Build each approach
 
-One structural axis, one value per approach, one file per value (see `/protolab variant`,
+One structural axis, one value per approach, one file per value (see `/design-prototype variant`,
 section 3, for the exact shapes):
 
 ```ts
@@ -62,7 +62,7 @@ section 3, for the exact shapes):
 - The root places `<AxisSlot axis="<key>" />`; when the whole screen diverges, the root is only
   the slot, and what all approaches keep identical (a heading, the data) goes in a sibling file
   each approach imports. When the proto already has a structural axis on the same area, nest the slots instead
-  (`/protolab variant`, section 3): every existing value places the new slot, so each approach
+  (`/design-prototype variant`, section 3): every existing value places the new slot, so each approach
   combines with each existing value.
 - Keep the existing axes, values and ids: never remove one to make room for the approaches.
 - The approaches differ in pattern or representation, and so in information hierarchy and in
@@ -92,8 +92,8 @@ When the user keeps one approach ("on garde la B", "keep zero-error"), or a mix:
 
 1. A mix is built first, as a new value of the axis, and compared with the approaches it takes
    from; converge on it once the user confirms.
-2. Commit the divergence as it stands, or ask the user to: the other approaches stay in the
-   history, and the recap gives the commit.
+2. The verdict is a validation (`SKILL.md`, "Validated iteration"): commit the divergence as it
+   stands first, so the other approaches stay in the history, and the recap gives the commit.
 3. Move the kept approach into the root, or keep it as the slot's single content if the user
    wants to diverge again on the same block later. Ask only if it is unclear.
 4. Delete the other approaches' files and their values; remove the axis when one value is left.
@@ -102,16 +102,17 @@ When the user keeps one approach ("on garde la B", "keep zero-error"), or a mix:
    commit message, and in the proto's brief when the entry declares one, as a line the user
    accepts. Update the block's row in `context.md`: its new pattern, what covers it.
 7. List the design-system candidates the kept approach uses (`candidate-*.tsx`): what each one is,
-   where it would go in the design system. Propose to add them to the design system through a PR
-   in its own repo; the proto keeps its copy until the design system ships them. The candidates
-   of the dropped approaches go with them.
-8. `npx protolab-check` and the typecheck, then the proto's link.
+   where it would go in the design system. Propose to add them to the design system with
+   `/impeccable extract`, through a PR in its own repo; the proto keeps its copy until the design
+   system ships them. The candidates of the dropped approaches go with them.
+8. `npx protolab-check` and the typecheck, then commit the converged proto, its message the
+   verdict, and give the proto's link.
 
 ## Rules
 
 - Divergence is a structural axis, never several protos and never copies of the proto folder.
 - Keys and ids in kebab-case; labels short, they title the comparison cells.
-- An approach is not a theme or a colour change: that is a state axis (`/protolab variant`).
+- An approach is not a theme or a colour change: that is a state axis (`/design-prototype variant`).
 
 Parts of this command (the question, the approaches judged in place, the mixed verdict, the
 history kept) are adapted from `prototype` in [mattpocock/skills](https://github.com/mattpocock/skills)

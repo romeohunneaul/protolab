@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copy the agent skills into the host project's .claude/skills/ (protolab, and impeccable for the
+// Copy the agent skills into the host project's .claude/skills/ (design-prototype, and impeccable for the
 // design pass), impeccable's subagents into .claude/agents/, and the proto conventions into
 // .claude/rules/proto.md. A skill folder is replaced whole, so a file removed from the package
 // goes away, and the skills the package no longer ships are removed. Re-run after upgrading the
@@ -18,11 +18,12 @@ const src = join(pkg, "skills");
 const dest = join(root, ".claude", "skills");
 mkdirSync(dest, { recursive: true });
 
-// The six skills that became the commands of `protolab`.
-for (const old of ["create", "variant", "diverge", "scenarios", "ds-context", "review"].map((n) => `protolab-${n}`)) {
+// The retired skills: the six that became commands (ADR 0009), then `protolab` itself, renamed
+// `design-prototype` (ADR 0011).
+for (const old of [...["create", "variant", "diverge", "scenarios", "ds-context", "review"].map((n) => `protolab-${n}`), "protolab"]) {
   if (!existsSync(join(dest, old))) continue;
   rmSync(join(dest, old), { recursive: true, force: true });
-  console.log(`✗ removed .claude/skills/${old} (now /protolab)`);
+  console.log(`✗ removed .claude/skills/${old} (now /design-prototype)`);
 }
 
 for (const skill of readdirSync(src)) {

@@ -3,7 +3,7 @@
 > You know a component only after reading its file in the host's components folder. Training
 > data is never a source: if you have not read the file, you do not know.
 
-Input: the elements of the screen (`/protolab create`, step 1), or the blocks a variant or an
+Input: the elements of the screen (`/design-prototype create`, step 1), or the blocks a variant or an
 approach needs. Each one ends up mapped to what exists, or named as a gap.
 
 ## 1. Read the config
@@ -56,10 +56,10 @@ custom CSS:
 
 - compose with existing components when a faithful composition exists (chips as tabs), and say so;
 - or use a library listed in `ds.offDs`, and mark the proto `offDs: true` in the manifest;
-- in `/protolab diverge`, build it as a design-system candidate (diverge, section 2);
+- in `/design-prototype diverge`, build it as a design-system candidate (diverge, section 2);
 - otherwise ask (`AskUserQuestion`) whether a fallback is acceptable.
 
 ## What this command does not do
 
-It writes no code. It prepares `/protolab create`, `/protolab variant` and `/protolab diverge`.
+It writes no code. It prepares `/design-prototype create`, `/design-prototype variant` and `/design-prototype diverge`.
 Custom CSS is a last resort, never without the user's explicit go.

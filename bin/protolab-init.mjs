@@ -53,6 +53,22 @@ if (config.ds === undefined) {
   console.log("= kept    protolab.config.json (ds already set)");
 }
 
+// --- The tools step (optional): the MCP servers the design-prototype skill checks at the start of a session.
+if (config.tools === undefined) {
+  if (process.stdin.isTTY && process.stdout.isTTY) {
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    const answer = (await rl.question("MCP servers the design flow expects, checked at the start of a session (comma-separated, e.g. reui, mobbin) [none]: ")).trim();
+    rl.close();
+    config.tools = answer === "none" ? [] : answer.split(",").map((s) => s.trim()).filter(Boolean);
+    if (configExists) {
+      writeFileSync(join(root, "protolab.config.json"), JSON.stringify(config, null, 2) + "\n");
+      console.log("✓ patched protolab.config.json (tools)");
+    }
+  } else {
+    console.log('· optional: list the MCP servers the design flow expects in protolab.config.json, e.g. "tools": ["reui", "mobbin"]');
+  }
+}
+
 const pagesDir = join(appDir, config.basePath.replace(/^\//, ""));
 const alias = config.manifest.replace(/^src\//, "@/").replace(/\.tsx?$/, "");
 const importManifest = config.manifest.startsWith("src/") ? alias : `@/../${config.manifest.replace(/\.tsx?$/, "")}`;

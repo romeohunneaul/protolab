@@ -1,6 +1,6 @@
 ---
 name: impeccable
-description: "Use when the user wants to design, redesign, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects, and for building or reviewing motion. Not for backend-only or non-UI tasks, nor for the variants, approaches or data scenarios of a lab proto (protolab)."
+description: "Use when the user wants to design, redesign, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects, and for building or reviewing motion. Not for backend-only or non-UI tasks, nor for the variants, approaches or data scenarios of a lab proto (design-prototype)."
 version: 4.7.1
 user-invocable: true
 argument-hint: "[audit|critique|review-motion · animate|bolder|colorize|delight|layout|overdrive|quieter|typeset · adapt|clarify|distill · harden|onboard|optimize|polish · init|document|extract] [target]"
@@ -73,7 +73,7 @@ Routing:
 - **Workflow or command-selection question:** read [Workflow questions](reference/routing.md#workflow-questions).
 - **Otherwise:** treat the request as general design work. Missing PRODUCT.md routes a new surface or replacement world through init, then new-work; a narrow refinement of existing code proceeds on the incumbent implementation as `impeccable context` directs, offering init afterward rather than blocking on it.
 - `teach` aliases `init`. A request to frame a feature before any design goes to the product brief, not to a command here.
-- In a project with a lab (`protolab.config.json`), the variants, competing approaches and data scenarios of a proto are protolab's (`/protolab variant`, `/protolab diverge`, `/protolab scenarios`); a design edit on a proto follows `.claude/rules/proto.md`, read before the edit.
+- In a project with a lab (`protolab.config.json`), the variants, competing approaches and data scenarios of a proto are design-prototype's (`/design-prototype variant`, `/design-prototype diverge`, `/design-prototype scenarios`); a design edit on a proto follows `.claude/rules/proto.md`, read before the edit.
 
 After init writes PRODUCT.md, resume without rerunning `impeccable context`; init loads the native platform reference itself when the platform it recorded is `ios`, `android`, or `adaptive`.
 

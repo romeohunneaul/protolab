@@ -23,7 +23,7 @@ offer to add it:
 npm i -D @romeohunneaul/protolab@github:romeohunneaul/protolab && npx protolab-skills && npx protolab-check
 ```
 
-Read the output: a `✗ removed` line is a skill the package no longer ships; a `!` line is for the
+Read the output: a `✗ removed` line is a skill the package no longer ships (or renamed); a `!` line is for the
 user (an impeccable plugin to disable); a `protolab-check` error is a migration to make (step 4).
 
 ## 3. What changed
@@ -42,6 +42,20 @@ commands, the changed behaviours, what was removed. Give the compare link
 Each new entry that asks the host to change something ("Existing hosts: …", a migration step, a
 `protolab-check` error) is one line of a list: what to change, in which file, and why. Present the
 list, apply the accepted lines one by one, then `npx protolab-check` and the project's typecheck.
+
+### From `/protolab` to `/design-prototype`
+
+The skill was `protolab` until 0.4.0. When step 2 printed `✗ removed .claude/skills/protolab (now
+/design-prototype)`, the list also holds:
+
+- Commit the removed `.claude/skills/protolab` with the new `.claude/skills/design-prototype`.
+- In the host's own prompts and docs (`CLAUDE.md`, `README.md`, `docs/`, `.claude/`, outside the
+  copied skills), `/protolab <command>` becomes `/design-prototype <command>`; search with
+  `git grep -n "/protolab "`. The package, its `protolab-*` commands and `protolab.config.json`
+  keep their names.
+- Optional: the `tools` key in `protolab.config.json` (`npx protolab-init` proposes it), the MCP
+  servers the skill checks at the start of a session.
+- This session still knows the old skill: a new session loads `/design-prototype`.
 
 ## 5. After
 

@@ -7,8 +7,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-01
+
 ### Added
 
+- `tools` in `protolab.config.json` (optional): the MCP servers the design flow expects, by name or
+  as `{ "name", "install" }`. At the start of a session on a proto, `design-prototype` says in one
+  line which are present and how to install the others, without blocking. `protolab-init` asks for
+  them in a terminal; `protolab-check` validates them.
 - The design pass (ADR 0008): `impeccable`, an adjusted copy of pbakaus/impeccable with Emil
   Kowalski's motion skills (`/impeccable animate`, `/impeccable review-motion`), ships with the
   protolab skills; its subagents go into `.claude/agents/`. `protolab-skills` warns when the
@@ -42,6 +48,18 @@ copy from `npx impeccable install` in `.claude/skills/impeccable` is replaced.
 
 ### Changed
 
+- The lab skill `protolab` is renamed `design-prototype` (ADR 0011): `/design-prototype create`,
+  `variant`, `diverge`, `scenarios`, `ds`, `review`, `update`. The package, its `protolab-*`
+  commands, `protolab.config.json` and the product keep the name protolab. `protolab-skills`
+  removes the old `.claude/skills/protolab`. The entries below say `/protolab`, its name then.
+- `design-prototype` proposes the next step instead of waiting: on resuming a proto
+  (`/design-prototype <slug>`, or a sentence that names it) and at the end of each command, it
+  gives the proto's state and two or three next steps drawn from its brief, its `context.md`, its
+  design-system candidates and the reviews done, through `AskUserQuestion`. Nothing runs without
+  the user's choice.
+- A validated iteration ("validé", "on garde la B") is committed on the proto's branch
+  (`proto/<slug>` when on the default branch), with what was kept in the message. No commit
+  without that sentence; never a push. `diverge` commits before and after converging.
 - `/protolab create` writes a **Blocks** table in `context.md`: one row per block, its role (what
   the reader must understand or do), its pattern under a standard name (comparison table, stepper,
   hotspots, bento…) and what covers it. The design system stays its limit: a missing piece is a gap.
@@ -77,6 +95,12 @@ copy from `npx impeccable install` in `.claude/skills/impeccable` is replaced.
 Existing hosts: `npm run update:protolab`, then commit the removed `.claude/skills/protolab-*`
 folders with the new `.claude/skills/protolab`. A prompt or a doc of the host that names an old
 skill says `/protolab <command>` instead.
+
+Existing hosts, from `/protolab` to `/design-prototype`: `npm run update:protolab`, then commit the
+removed `.claude/skills/protolab` with the new `.claude/skills/design-prototype`. In the host's own
+prompts and docs (`CLAUDE.md`, `README.md`, `docs/`), `/protolab <command>` becomes
+`/design-prototype <command>` (`git grep -n "/protolab "`). Optionally add `tools` to
+`protolab.config.json`. A new Claude Code session loads the renamed skill.
 
 ## [0.3.0] - 2026-10-21
 

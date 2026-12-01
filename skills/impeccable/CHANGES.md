@@ -11,14 +11,14 @@ changes.
 - The `live`, `generate`, `shape` and `craft` commands: `reference/live.md`, `live-setup.md`,
   `generate.md`, `shape.md`, `craft.md`, their rows in `SKILL.md`, and their mentions in
   `routing.md`, `init.md`, `new-work.md`, `critique.md`, `audit.md`, `audit.native.md`. In a lab, a
-  variant is a manifest entry (protolab), and a feature is framed in its brief.
+  variant is a manifest entry (design-prototype), and a feature is framed in its brief.
 - The "Live-mode signature params" sections of `colorize.md`, `layout.md`, `typeset.md`.
 - The `impeccable-manual-edit-applier` subagent, used by live mode only.
 
 ## Changed
 
 - `SKILL.md`: the description names motion and leaves a lab proto's variants, approaches and data
-  scenarios to protolab; the routing sends them to protolab and a design edit on a proto through
+  scenarios to `design-prototype` (the lab skill); the routing sends them to it and a design edit on a proto through
   `.claude/rules/proto.md`; the `review-motion` command is added.
 - `reference/animate.md`: "Timing and easing" and "Implement to the runtime" give way to "Build it",
   which follows `animate-build.md`.

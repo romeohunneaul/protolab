@@ -15,8 +15,8 @@ no route outside the lab), nor an HTML mock-up, nor a component of the design sy
   index.tsx              # default export: the proto's root component
   <axis>-<value>.tsx     # one per value of a structural axis (optional)
   data.ts                # its data: constants, and the data sets of its scenarios (optional)
-  context.md             # what /protolab create read: blocks, components, data sources (optional)
-  candidate-<piece>.tsx  # a piece the design system lacks, built by /protolab diverge (optional)
+  context.md             # what /design-prototype create read: blocks, components, data sources (optional)
+  candidate-<piece>.tsx  # a piece the design system lacks, built by /design-prototype diverge (optional)
 ```
 
 ```tsx
@@ -64,7 +64,7 @@ order); `load` imports `./protos/<slug>`.
 - Styling: the host's components, utility classes and tokens. Layout utilities (grid, flex,
   spacing, `sticky`, borders) with the host's tokens are fine. Custom CSS, to ask before writing,
   is anything else: a new colour, font, shadow or class, an inline style, a restyled component.
-  This holds for `/protolab create` and `/protolab variant`. In `/protolab diverge`, a piece the
+  This holds for `/design-prototype create` and `/design-prototype variant`. In `/design-prototype diverge`, a piece the
   design system lacks may be built with the host's tokens and utility classes, without asking, as
   a design-system candidate, and is reported in the recap; a new colour, font or dependency is
   still asked first.
@@ -82,14 +82,14 @@ order); `load` imports `./protos/<slug>`.
 
 ## Design skills on a proto
 
-`impeccable` is the design pass on a proto (`/impeccable <command>`); `protolab` owns its
-structure and its data (`/protolab <command>`). Each request has one command:
+`impeccable` is the design pass on a proto (`/impeccable <command>`); `design-prototype` owns its
+structure and its data (`/design-prototype <command>`). Each request has one command:
 
 | Request | Command |
 |---|---|
-| A state, a version of a block, N approaches of a screen | `/protolab variant`, `/protolab diverge` |
-| Data: volumes, roles, worst-case content | `/protolab scenarios` |
-| The components a proto may use | `/protolab ds` |
+| A state, a version of a block, N approaches of a screen | `/design-prototype variant`, `/design-prototype diverge` |
+| Data: volumes, roles, worst-case content | `/design-prototype scenarios` |
+| The components a proto may use | `/design-prototype ds` |
 | The product context and the visual language, once per project | `impeccable init` (`PRODUCT.md`, from the brief), `impeccable document` (`DESIGN.md`) |
 | A critique, an audit, a polish; too busy, too bland; spacing, type, colour, wording, edge cases, sizes | `impeccable critique`, `audit`, `polish`, `distill`, `quieter`, `bolder`, `layout`, `typeset`, `colorize`, `clarify`, `harden`, `adapt` |
 | Build a motion, review one | `impeccable animate`, `impeccable review-motion` |
@@ -104,10 +104,10 @@ structure and its data (`/protolab <command>`). Each request has one command:
   library picked for the proto.
 - The proto is throwaway: `audit` and `harden` run when the user asks, not by default.
 - Another design skill installed next to these (a plugin's critique, a `prototype` skill) is not
-  used on a proto: `/protolab diverge` is how a proto explores what a screen should look like.
+  used on a proto: `/design-prototype diverge` is how a proto explores what a screen should look like.
 
 ## See also
 
-- `.claude/skills/protolab` (`create`, `variant`, `diverge`, `scenarios`, `ds`, `review`, `update`)
+- `.claude/skills/design-prototype` (`create`, `variant`, `diverge`, `scenarios`, `ds`, `review`, `update`)
   and `.claude/skills/impeccable`.
 - The README of `@romeohunneaul/protolab`: the manifest, the hooks, the panel.
