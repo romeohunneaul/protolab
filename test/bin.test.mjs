@@ -37,7 +37,7 @@ test("protolab-init wires the host: config, manifest, two pages, next.config, Ta
   }
   assert.match(read("next.config.ts"), /transpilePackages: \["@romeohunneaul\/protolab"\]/);
   assert.match(read("src/app/globals.css"), /@source ".*node_modules\/@romeohunneaul\/protolab\/src";/);
-  assert.equal(JSON.parse(read("package.json")).scripts["update:protolab"], "npm i -D @romeohunneaul/protolab@github:romeohunneaul/protolab && protolab-skills && protolab-check");
+  assert.equal(JSON.parse(read("package.json")).scripts["update:protolab"], 'npm pkg set "devDependencies.@romeohunneaul/protolab=github:romeohunneaul/protolab#$(git ls-remote https://github.com/romeohunneaul/protolab.git refs/heads/main | cut -f1)" && npm install && protolab-skills && protolab-check');
   assert.match(read("src/lab/manifest.ts"), /defineProtos\(\[\n\]\);/);
   // Non-interactive: the design-system step detects, writes an empty ds block, and says what to do.
   assert.match(out, /! design system docs not set: run protolab-init in a terminal/);
@@ -158,12 +158,13 @@ test("protolab-init refuses to run outside a host root, and a config that is not
   rmSync(empty, { recursive: true, force: true });
 });
 
-test("protolab-init detects Storybook and shadcn, patches a config without ds, and signals a v1 proto page", () => {
+test("protolab-init detects Storybook, shadcn and pnpm, patches a config without ds, and signals a v1 proto page", () => {
   const h = mkdtempSync(join(tmpdir(), "protolab-ds-"));
   mkdirSync(join(h, "src/app/lab/p/[slug]"), { recursive: true });
   mkdirSync(join(h, ".storybook"));
   writeFileSync(join(h, "components.json"), "{}");
   writeFileSync(join(h, "package.json"), "{}");
+  writeFileSync(join(h, "pnpm-lock.yaml"), "");
   writeFileSync(join(h, "protolab.config.json"), JSON.stringify({ basePath: "/lab" }));
   writeFileSync(join(h, "src/app/lab/p/[slug]/page.tsx"), 'const COMPONENTS = Object.fromEntries(PROTOS.map((p) => [p.slug, dynamic(p.load)]));\n');
   const out = execFileSync(process.execPath, [bin("protolab-init")], { cwd: h, encoding: "utf8", stdio: "pipe" });
@@ -173,6 +174,7 @@ test("protolab-init detects Storybook and shadcn, patches a config without ds, a
   assert.deepEqual(JSON.parse(readFileSync(join(h, "protolab.config.json"), "utf8")).ds, { offDs: ["shadcn"] });
   assert.match(out, /! src\/app\/lab\/p\/\[slug\]\/page\.tsx has the v1 shape: delete it and run protolab-init again \(see the migration note\)/);
   assert.ok(!existsSync(join(h, "src/app/lab/p/[slug]/proto.tsx")), "no client module next to a v1 page");
+  assert.match(JSON.parse(readFileSync(join(h, "package.json"), "utf8")).scripts["update:protolab"], /" && pnpm install && protolab-skills/);
   rmSync(h, { recursive: true, force: true });
 });
 

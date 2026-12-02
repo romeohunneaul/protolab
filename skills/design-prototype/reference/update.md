@@ -1,34 +1,46 @@
 # Update protolab
 
-The host follows the `main` branch of the package. An update moves the commit pinned in
-`package-lock.json`, recopies the skills and the proto rule into `.claude/`, checks
+The host follows the `main` branch of the package. An update writes the latest commit of `main`
+into `package.json`, installs it (only the protolab entry of the lockfile changes), recopies the skills and the proto rule into `.claude/`, checks
 the manifest, and applies the migrations the changelog asks for. Nothing is committed without the
 user.
 
 ## 1. Before
 
-1. `git status`: if `package.json`, `package-lock.json` or `.claude/` have uncommitted changes, say
-   so and ask: the rollback below would lose them.
-2. Note the pinned commit: the part after `#` in
+1. The package manager: pnpm if the host has a `pnpm-lock.yaml`, npm otherwise. The lockfile below
+   is `pnpm-lock.yaml` or `package-lock.json`.
+2. `git status`: if `package.json`, the lockfile or `.claude/` have uncommitted changes, say so and
+   ask: the rollback below would lose them.
+3. Note the pinned commit: the part after `#` in
+   `node -p "require('./package.json').devDependencies['@romeohunneaul/protolab']"`. Without a `#`
+   (a host installed before 0.5.1), read it from the lockfile: on pnpm,
+   `grep -o 'protolab/tar.gz/[0-9a-f]*' pnpm-lock.yaml | head -1`; on npm, the part after `#` in
    `node -p "require('./package-lock.json').packages['node_modules/@romeohunneaul/protolab'].resolved"`.
-3. Keep the current changelog to compare: copy `node_modules/@romeohunneaul/protolab/CHANGELOG.md`
+4. Keep the current changelog to compare: copy `node_modules/@romeohunneaul/protolab/CHANGELOG.md`
    to a temporary file, if it exists (an install older than this command ships none).
 
 ## 2. Update
 
-Run `npm run update:protolab`. If `package.json` has no such script, run what it would run and
-offer to add it:
+Look at the `update:protolab` script in `package.json`. If it is missing, or still installs with
+`npm i -D …` or `pnpm add -D …` (a host set up before 0.5.1), offer to write this one (pnpm; on
+npm, `npm install` instead of `pnpm install`):
 
 ```bash
-npm i -D @romeohunneaul/protolab@github:romeohunneaul/protolab && npx protolab-skills && npx protolab-check
+npm pkg set "devDependencies.@romeohunneaul/protolab=github:romeohunneaul/protolab#$(git ls-remote https://github.com/romeohunneaul/protolab.git refs/heads/main | cut -f1)" && pnpm install && protolab-skills && protolab-check
 ```
+
+Then run it: `pnpm update:protolab`, or `npm run update:protolab`. Never update protolab with
+`pnpm add`, `pnpm update` or `npm i <package>`: they can re-resolve dependencies unrelated to
+protolab (on one host, `pnpm add` downgraded better-auth's own dependencies and broke the
+typecheck). After the run, read `git diff` of the lockfile: if entries other than protolab moved,
+say so before going on.
 
 Read the output: a `✗ removed` line is a skill or a subagent the package no longer ships (or renamed); a `!` line is for the
 user (an impeccable plugin to disable); a `protolab-check` error is a migration to make (step 4).
 
 ## 3. What changed
 
-Read the new pinned commit the same way. Same commit as before: say the host is up to date, and
+Read the new pinned commit in `package.json`. Same commit as before: say the host is up to date, and
 stop.
 
 Otherwise, compare the `Unreleased` section (and any version section added since) of the new
@@ -71,7 +83,7 @@ When step 2 printed `✗ removed .claude/agents/impeccable-…`, the list also h
 
 ## 5. After
 
-1. Propose the commit: `package.json`, `package-lock.json`, `.claude/skills/`, `.claude/agents/` (subagents removed),
+1. Propose the commit: `package.json`, the lockfile, `.claude/skills/`, `.claude/agents/` (subagents removed),
    `.claude/rules/proto.md`, and the files the migrations changed. Every clone then runs the same
    engine.
 2. If the session still shows the commands of before the update, a new session loads the new
@@ -79,7 +91,8 @@ When step 2 printed `✗ removed .claude/agents/impeccable-…`, the list also h
 3. If something is broken and the user wants the previous engine back:
 
 ```bash
-git checkout package.json package-lock.json .claude && npm ci
+git checkout package.json pnpm-lock.yaml .claude && pnpm install --frozen-lockfile   # pnpm
+git checkout package.json package-lock.json .claude && npm ci                        # npm
 ```
 
 ## What this command does not do

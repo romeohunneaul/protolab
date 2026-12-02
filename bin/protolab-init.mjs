@@ -165,14 +165,16 @@ if (!css) {
   console.log(`✓ patched ${css.slice(root.length + 1)} (${source})`);
 }
 
-// package.json: one script to follow the engine (bump to the latest commit, refresh the skills).
+// package.json: one script to follow the engine. It pins the latest commit of main in package.json,
+// then installs: `pnpm add` / `npm i` would re-resolve unrelated dependencies of the host.
 const pkgPath = join(root, "package.json");
 const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
 pkg.scripts ??= {};
 if (pkg.scripts["update:protolab"]) {
   console.log("= kept    package.json (update:protolab already set)");
 } else {
-  pkg.scripts["update:protolab"] = "npm i -D @romeohunneaul/protolab@github:romeohunneaul/protolab && protolab-skills && protolab-check";
+  const install = existsSync(join(root, "pnpm-lock.yaml")) ? "pnpm install" : "npm install";
+  pkg.scripts["update:protolab"] = `npm pkg set "devDependencies.@romeohunneaul/protolab=github:romeohunneaul/protolab#$(git ls-remote https://github.com/romeohunneaul/protolab.git refs/heads/main | cut -f1)" && ${install} && protolab-skills && protolab-check`;
   writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
   console.log("✓ patched package.json (script update:protolab)");
 }

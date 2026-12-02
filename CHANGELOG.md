@@ -7,6 +7,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-02
+
+### Fixed
+
+- `update:protolab` no longer installs with `npm i -D` or `pnpm add -D`: on one host, `pnpm add`
+  re-resolved better-auth's own dependencies and broke the typecheck. The script `protolab-init`
+  writes now pins the latest commit of `main` in `package.json` (`npm pkg set
+  "devDependencies.@romeohunneaul/protolab=github:romeohunneaul/protolab#<commit>"`), then runs
+  `pnpm install` (when the host has a `pnpm-lock.yaml`) or `npm install`: only the protolab entry
+  of the lockfile changes, and the installed commit reads in `package.json`. The README and
+  `/design-prototype update` document it, for pnpm and npm.
+
+Existing hosts: replace the `update:protolab` script with the one in the README ("Staying up to
+date"), then run it; commit `package.json` and the lockfile. `/design-prototype update` proposes the
+change. Do not update protolab with `pnpm add`, `pnpm update` or `npm i <package>`.
+
 ## [0.5.0] - 2026-12-02
 
 ### Removed

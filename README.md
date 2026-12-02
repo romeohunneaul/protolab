@@ -45,8 +45,13 @@ Four steps, from the root of a Next App Router project.
 ### 1. Add the package
 
 ```bash
-npm i -D github:romeohunneaul/protolab
+pnpm add -D github:romeohunneaul/protolab   # or: npm i -D github:romeohunneaul/protolab
 ```
+
+This is for the first install only: there is no protolab version to keep yet. Read the lockfile
+diff afterwards: only protolab entries should be new. To update later, use `update:protolab`
+(below), not `pnpm add`, `pnpm update` or `npm i`: they can re-resolve dependencies that have
+nothing to do with protolab.
 
 ### 2. Wire the lab
 
@@ -263,24 +268,34 @@ Ask Claude Code "update protolab" (or `/design-prototype update`). It notes the 
 `npm run update:protolab`, tells you what changed from the changelog, proposes the migrations it
 asks for, and proposes the commit. The rest of this section is what it does.
 
-Protolab is installed from GitHub, so npm pins the exact commit in your `package-lock.json`.
-`git pull` in your project does not move it, and neither does `npm update`. To follow the engine:
+Protolab is installed from GitHub, so your lockfile pins an exact commit. `git pull` in your
+project does not move it. To follow the engine:
 
 ```bash
-npm run update:protolab
+pnpm update:protolab   # or: npm run update:protolab
 ```
 
-`protolab-init` adds that script to your `package.json`. It runs:
+`protolab-init` adds that script to your `package.json` (with `pnpm install` when it finds a
+`pnpm-lock.yaml`, `npm install` otherwise). It runs:
 
 ```bash
-npm i -D @romeohunneaul/protolab@github:romeohunneaul/protolab && protolab-skills && protolab-check
+npm pkg set "devDependencies.@romeohunneaul/protolab=github:romeohunneaul/protolab#$(git ls-remote https://github.com/romeohunneaul/protolab.git refs/heads/main | cut -f1)" && pnpm install && protolab-skills && protolab-check
 ```
 
-It moves the pin to the latest commit on `main`, recopies the agent skills and the proto rule into
-`.claude/` (they are copies, so they do not follow the package on their own), and checks your
-manifest against the contract. Commit `package-lock.json` and `.claude/` afterwards, so every clone
-of your project runs the same engine. If something breaks, `git checkout package-lock.json` and
-`npm ci` bring the previous engine back.
+It writes the latest commit on `main` into `package.json` (the installed commit reads there, after
+`#`), installs, recopies the agent skills and the proto rule into `.claude/` (they are copies, so
+they do not follow the package on their own), and checks your manifest against the contract. In
+the lockfile, only the protolab entry changes. Do not update with `pnpm add`, `pnpm update` or
+`npm i <package>`: they can re-resolve other dependencies (on one host, `pnpm add` downgraded
+better-auth's own dependencies and broke the typecheck).
+
+An older host has `npm i -D …` or `pnpm add -D …` in `update:protolab`: replace the script with
+the line above (`npm install` instead of `pnpm install` on npm).
+
+Commit `package.json`, the lockfile and `.claude/` afterwards, so every clone of your project runs
+the same engine. If something breaks, `git checkout package.json pnpm-lock.yaml .claude` then
+`pnpm install --frozen-lockfile` (on npm: `package-lock.json`, then `npm ci`) brings the previous
+engine back.
 
 Hosts follow `main`: there are no release tags to pin. What changed, and any migration step, is
 under `Unreleased` in `CHANGELOG.md`. Tags and versions come back when the package has hosts whose
