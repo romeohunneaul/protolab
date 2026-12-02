@@ -29,8 +29,8 @@ text, the author, the date. For context on a thread: `vercel comments inspect <t
 ## 3. Propose, then apply
 
 Group the threads by proto. For each thread, one line: the proto, the state, what the comment
-asks, the change you propose (and through which command: `/protolab variant`,
-`/protolab diverge`, `/protolab scenarios`, or a plain edit). Present the list and let the user
+asks, the change you propose (and through which command: `/design-prototype variant`,
+`/design-prototype diverge`, `/design-prototype scenarios`, or a plain edit). Present the list and let the user
 accept, change or drop each line. Apply the accepted changes, then `npx protolab-check` and the
 typecheck.
 

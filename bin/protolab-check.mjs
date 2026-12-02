@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Validate the host's manifest against the contract: every rule, every error, then exit 1 if any.
+// Validate the host's manifest against the contract, and the optional `tools` key of the config:
+// every rule, every error, then exit 1 if any.
 // The manifest is evaluated with `@romeohunneaul/protolab` stubbed, so the engine (TSX) is never
 // loaded; the proto loaders are functions and stay unexecuted. Needs Node 22.6+ (type stripping).
 //
@@ -109,6 +110,21 @@ for (const p of protos) {
   // 12. offDs needs a declared allow-list
   if (p.offDs === true && !(Array.isArray(config.ds?.offDs) && config.ds.offDs.length > 0)) {
     err(slug, "offDs is true but protolab.config.json declares no ds.offDs");
+  }
+}
+
+// 13. tools (optional): MCP server names, or { name, install }, each name once.
+if (config.tools !== undefined) {
+  if (!Array.isArray(config.tools)) err(null, 'protolab.config.json: tools must be an array of MCP server names, e.g. ["reui", "mobbin"]');
+  else {
+    const names = new Set();
+    config.tools.forEach((t, i) => {
+      const name = typeof t === "string" ? t : t?.name;
+      if (typeof name !== "string" || name.trim() === "") return err(null, `protolab.config.json: tools[${i}] has no name`);
+      if (typeof t === "object" && t.install !== undefined && typeof t.install !== "string") err(null, `protolab.config.json: tools "${name}": install must be a string`);
+      if (names.has(name)) err(null, `protolab.config.json: tools "${name}" is listed twice`);
+      names.add(name);
+    });
   }
 }
 

@@ -10,7 +10,7 @@ a proto to show a variant.
 |---|---|---|
 | A mode of the same screen: empty, loading, error, compact, another wording | a **state axis** (`kind` absent) | reads `useAxis("<key>")` and branches its render |
 | Two or more versions of a block or of the layout, each worth its own file: filters above the tabs vs in a side panel, a table vs cards, two heroes | a **structural axis** (`kind: "structural"`), one component per value | places `<AxisSlot axis="<key>" />` where the block goes; the engine renders the current value's component |
-| The data the screen shows: 0, 12 or 500 items, a role, a persona whose data differ | a **scenario**: use `/protolab scenarios` | |
+| The data the screen shows: 0, 12 or 500 items, a role, a persona whose data differ | a **scenario**: use `/design-prototype scenarios` | |
 | A view the proto moves to: list → detail, step 1 → 2 | **screens** and **steps** (section 4) | |
 
 Rule of thumb: if `value === "x" ? <A /> : <B />` would wrap more than half of the component, or

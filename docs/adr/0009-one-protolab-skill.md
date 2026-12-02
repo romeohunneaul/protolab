@@ -1,6 +1,6 @@
 # 0009. One protolab skill, with commands
 
-Date: 2026-10-24 · Status: accepted
+Date: 2026-10-24 · Status: accepted · The skill's name is superseded by 0011 (`design-prototype`)
 
 ## Context
 

@@ -42,6 +42,9 @@ test("protolab-init wires the host: config, manifest, two pages, next.config, Ta
   // Non-interactive: the design-system step detects, writes an empty ds block, and says what to do.
   assert.match(out, /! design system docs not set: run protolab-init in a terminal/);
   assert.deepEqual(JSON.parse(read("protolab.config.json")).ds, { offDs: [] });
+  // The tools step is optional: non-interactive, it says where to write them and writes nothing.
+  assert.match(out, /· optional: list the MCP servers the design flow expects in protolab\.config\.json/);
+  assert.equal(JSON.parse(read("protolab.config.json")).tools, undefined);
   assert.match(out, /npx protolab-check/);
   assert.match(out, /frame-ancestors 'self'/);
 });
@@ -83,7 +86,7 @@ test("protolab-new refuses a slug that is not kebab-case, a duplicate, and a mis
 test("protolab-skills copies the agent skills into .claude/skills/", () => {
   const first = run("protolab-skills");
   assert.equal(first.status, 0, first.out);
-  for (const s of ["protolab", "impeccable"]) {
+  for (const s of ["design-prototype", "impeccable"]) {
     assert.ok(existsSync(join(host, ".claude/skills", s, "SKILL.md")), `${s} should be installed`);
     assert.match(first.out, new RegExp(`✓ installed \\.claude/skills/${s}`));
   }
@@ -92,13 +95,17 @@ test("protolab-skills copies the agent skills into .claude/skills/", () => {
   }
   // A file left from an older copy goes away (the folder is replaced whole), and so does a retired skill.
   writeFileSync(join(host, ".claude/skills/impeccable/reference/live.md"), "stale\n");
-  mkdirSync(join(host, ".claude/skills/protolab-variant"));
-  writeFileSync(join(host, ".claude/skills/protolab-variant/SKILL.md"), "retired\n");
+  for (const old of ["protolab-variant", "protolab"]) {
+    mkdirSync(join(host, ".claude/skills", old));
+    writeFileSync(join(host, ".claude/skills", old, "SKILL.md"), "retired\n");
+  }
   const second = run("protolab-skills");
-  assert.match(second.out, /↻ updated \.claude\/skills\/protolab\n/);
+  assert.match(second.out, /↻ updated \.claude\/skills\/design-prototype\n/);
   assert.ok(!existsSync(join(host, ".claude/skills/impeccable/reference/live.md")));
-  assert.match(second.out, /✗ removed \.claude\/skills\/protolab-variant \(now \/protolab\)/);
-  assert.ok(!existsSync(join(host, ".claude/skills/protolab-variant")));
+  for (const old of ["protolab-variant", "protolab"]) {
+    assert.match(second.out, new RegExp(`✗ removed \\.claude/skills/${old} \\(now /design-prototype\\)`));
+    assert.ok(!existsSync(join(host, ".claude/skills", old)));
+  }
 });
 
 test("protolab-skills warns when the impeccable plugin is enabled next to its copy", () => {
@@ -245,4 +252,36 @@ export const PROTOS = defineProtos([
     assert.match(String(e.stderr), /✗ manifest not found: src\/lab\/manifest\.ts \(set "manifest" in protolab\.config\.json\)/);
   }
   rmSync(h, { recursive: true, force: true });
+});
+
+test("protolab-check validates the optional tools of the config", () => {
+  const h = mkdtempSync(join(tmpdir(), "protolab-tools-"));
+  mkdirSync(join(h, "src/lab"), { recursive: true });
+  writeFileSync(join(h, "src/lab/manifest.ts"), "export const PROTOS = [];\n");
+  const check = (tools) => {
+    writeFileSync(join(h, "protolab.config.json"), JSON.stringify({ tools }));
+    try {
+      return { status: 0, out: execFileSync(process.execPath, [bin("protolab-check")], { cwd: h, encoding: "utf8", stdio: "pipe" }) };
+    } catch (e) {
+      return { status: e.status, out: String(e.stderr) };
+    }
+  };
+  try {
+    assert.equal(check(["reui", { name: "mobbin", install: "claude.ai → Settings → Connectors" }]).status, 0);
+    assert.equal(check([]).status, 0);
+    const notArray = check("reui");
+    assert.equal(notArray.status, 1);
+    assert.match(notArray.out, /✗ protolab\.config\.json: tools must be an array of MCP server names/);
+    const bad = check(["reui", "", { install: "x" }, { name: "mobbin", install: 1 }, "reui"]);
+    assert.equal(bad.status, 1);
+    assert.deepEqual(bad.out.trim().split("\n"), [
+      "✗ protolab.config.json: tools[1] has no name",
+      "✗ protolab.config.json: tools[2] has no name",
+      '✗ protolab.config.json: tools "mobbin": install must be a string',
+      '✗ protolab.config.json: tools "reui" is listed twice',
+      "✗ 4 errors in src/lab/manifest.ts",
+    ]);
+  } finally {
+    rmSync(h, { recursive: true, force: true });
+  }
 });

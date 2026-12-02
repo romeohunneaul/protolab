@@ -11,7 +11,7 @@ browser when it becomes current. A scenario carries data, never a mode of the sc
 | The number of items: 0, 12, 500 | a scenario |
 | The rows a role is allowed to see | a scenario |
 | A persona whose numbers and names differ | a scenario |
-| A persona where only the wording of the component changes | a state axis (`/protolab variant`) |
+| A persona where only the wording of the component changes | a state axis (`/design-prototype variant`) |
 | The empty state forced by the component whatever the data | a state axis; a scenario with 0 items produces it through the data. If the proto already has an empty state axis, keep it and add the scenario next to it: removing the axis breaks links and the side-by-side comparison of empty vs full |
 
 A scenario cannot be compared side by side (the comparison view varies an axis). If the user
@@ -76,7 +76,7 @@ scenarios: [
 
 Component (`"use client"`): the root, or the component that shows the data. When several values
 or slots show it, read it once in a context provider at the root and share it
-(`/protolab variant`, section 3):
+(`/design-prototype variant`, section 3):
 
 ```tsx
 import { useScenario } from "@romeohunneaul/protolab";

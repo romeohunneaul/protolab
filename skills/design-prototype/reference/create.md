@@ -22,7 +22,7 @@ and 3 work from this list.
 
 ## 2. The design system: map each element to what exists
 
-Run `/protolab ds` with the list of elements. It returns, for each element, the component that
+Run `/design-prototype ds` with the list of elements. It returns, for each element, the component that
 covers it (its import, its real props and states), the composition the app already uses for it
 (a page or a block that solves the same need, with its file), or a gap. Nothing is built from
 scratch when a component or a composition covers it.
@@ -88,7 +88,7 @@ gathering again:
 
 Edit `<protosDir>/<slug>/index.tsx`:
 
-- import the real components the way `/protolab ds` said; never copy their style;
+- import the real components the way `/design-prototype ds` said; never copy their style;
 - reuse the app's layout around the screen (step 3) with the design system's components;
 - the data in `data.ts`: the copied types, and values taken from the app's fixtures and content.
   What only the user knows (their clients, their numbers) and the app does not hold: plausible
@@ -97,16 +97,16 @@ Edit `<protosDir>/<slug>/index.tsx`:
 - labels in the host's language: the `lang` of its root layout, else the language of the
   existing protos;
 - several views (list → detail, a flow in steps): declare `screens` and `steps` and move with
-  `useScreen` (`/protolab variant`, section 4);
+  `useScreen` (`/design-prototype variant`, section 4);
 - `"use client"` when the file reads a lab hook or has interactivity.
 
 Then, depending on the request:
 
 | The user wants | Next |
 |---|---|
-| Several approaches, or the intent is open ("explore", "propose") | `/protolab diverge` |
-| States: empty, loading, error, compact | `/protolab variant` |
-| Realistic data: volumes, roles, personas | `/protolab scenarios` |
+| Several approaches, or the intent is open ("explore", "propose") | `/design-prototype diverge` |
+| States: empty, loading, error, compact | `/design-prototype variant` |
+| Realistic data: volumes, roles, personas | `/design-prototype scenarios` |
 
 ## 6. Verify, then hand over
 
@@ -116,15 +116,16 @@ Then, depending on the request:
    compiles and that the design system is respected; the visual check is theirs.
 4. Give the link, `<basePath>/p/<slug>`, and what the proto took from the app and what it
    invented.
+5. The state and the next steps (`SKILL.md`). The first commit waits for the user's validation.
 
 ## Rules
 
 - **Deliverable = a standalone React component** reusing the design system. A static `.html` is
   never valid.
-- **Never invent** a component, a prop or a class: check with `/protolab ds`.
+- **Never invent** a component, a prop or a class: check with `/design-prototype ds`.
 - **Never invent a data shape the app already has**: copy it from the scope (step 3).
 - **Custom CSS = last resort**, with the project's classes or tokens only, after validation. A
   piece the design system lacks is a **gap** in the Blocks table, not a component built here;
-  `/protolab diverge` may build it as a design-system candidate.
+  `/design-prototype diverge` may build it as a design-system candidate.
 - The proto is **throwaway and outside production** (the lab is `noindex`): no tests, no
   exhaustive accessibility required unless the user asks.

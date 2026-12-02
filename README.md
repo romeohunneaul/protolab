@@ -7,22 +7,27 @@ A prototype is a React component in your project, registered in one hand-editabl
 served at `/lab/p/<slug>`, with **axes** (states, or competing versions of a block), **screens**
 and their **steps**, and **scenarios** (data sets), all switchable from a floating panel and
 encoded in the URL so a link restores the exact combination. Two agent skills ship with the
-package, so Claude Code writes the protos for you: `protolab` for the structure and the data of a
+package, so Claude Code writes the protos for you: `design-prototype` for the structure and the data of a
 proto, `impeccable` for its design. Each is a set of commands:
 
 | Command | Ask it to |
 |---|---|
-| `/protolab create` | create a proto from a clarified brief, each element mapped to your design system, its data shaped like your app's |
-| `/protolab variant` | add states, a competing version of a block (a structural axis), screens and steps |
-| `/protolab diverge` | build N approaches of a screen or a block to compare side by side, then keep one |
-| `/protolab scenarios` | add data sets: volumes, roles, personas, the worst case |
-| `/protolab ds` | read your design system (code, Storybook, Claude Design) before touching anything |
-| `/protolab review` | turn the Vercel Comments on your previews into changes |
-| `/protolab update` | update the package and its skills, tell you what changed, apply the migrations |
+| `/design-prototype <slug>` | resume a proto: its state, then two or three next steps drawn from its brief and its context, for you to pick |
+| `/design-prototype create` | create a proto from a clarified brief, each element mapped to your design system, its data shaped like your app's |
+| `/design-prototype variant` | add states, a competing version of a block (a structural axis), screens and steps |
+| `/design-prototype diverge` | build N approaches of a screen or a block to compare side by side, then keep one |
+| `/design-prototype scenarios` | add data sets: volumes, roles, personas, the worst case |
+| `/design-prototype ds` | read your design system (code, Storybook, Claude Design) before touching anything |
+| `/design-prototype review` | turn the Vercel Comments on your previews into changes |
+| `/design-prototype update` | update the package and its skills, tell you what changed, apply the migrations |
 | `/impeccable <command>` | the design pass: `critique`, `audit`, `polish`, `layout`, `typeset`, `clarify`, `animate`, `review-motion`… |
 
 You do not need to type a command: a sentence ("propose 3 approaches of this hero", "test with 500
-rows", "update protolab") goes to the right one.
+rows", "update protolab") goes to the right one. After each command, `design-prototype` proposes
+what to do next and waits for your choice; when you say an iteration is validated ("validé", "keep
+B"), it commits the proto on its branch (`proto/<slug>` when you are on `main`), with what was kept
+in the message. It never pushes. The skill was `protolab` until 0.4.0: the package, its
+`protolab-*` commands and `protolab.config.json` keep that name.
 
 `impeccable` is an adjusted copy of [pbakaus/impeccable](https://github.com/pbakaus/impeccable),
 with motion from [emilkowalski/skills](https://github.com/emilkowalski/skills): the commands that
@@ -70,15 +75,22 @@ read from `protolab.config.json` if you create it first (defaults shown):
 ```json
 { "protosDir": "src/lab/protos", "manifest": "src/lab/manifest.ts",
   "componentsDir": "src/components/ui", "basePath": "/lab",
-  "ds": { "docs": { "kind": "storybook", "url": "http://localhost:6006" }, "offDs": ["shadcn"] } }
+  "ds": { "docs": { "kind": "storybook", "url": "http://localhost:6006" }, "offDs": ["shadcn"] },
+  "tools": ["reui", { "name": "mobbin", "install": "claude.ai → Settings → Connectors" }] }
 ```
 
 `ds.docs` is read by the skills before they write a proto; `ds.offDs` lists the libraries a
 proto may use outside your design system, and `protolab-check` refuses `offDs: true` on a proto
 when the list is empty. When your protos live in a repo of their own, add `"app": "../my-app"`, the
-path to the real app: `/protolab create` reads the scope of the screen there (its page, its types
+path to the real app: `/design-prototype create` reads the scope of the screen there (its page, its types
 and data, its fixtures) to shape the proto like the app; without it, it reads this repo. The engine
 never reads this file at runtime.
+
+`tools` is optional: the MCP servers your design flow expects (a component registry, a screen
+library), by name, or as `{ "name", "install" }` to say how to install it. At the start of a
+session on a proto, `design-prototype` says in one line which are there and how to install the
+others; it never blocks. `protolab-init` asks for them in a terminal; `protolab-check` validates
+the list.
 
 <details>
 <summary>What protolab-init writes, if you prefer to wire it by hand</summary>
@@ -151,9 +163,9 @@ that returns `null` in production. The package stays free of that dependency.
 npx protolab-skills
 ```
 
-It copies `protolab` and `impeccable` into `.claude/skills/`, impeccable's subagents into
+It copies `design-prototype` and `impeccable` into `.claude/skills/`, impeccable's subagents into
 `.claude/agents/`, and the proto rule into `.claude/rules/proto.md` (loaded when a file under
-`protosDir` is edited). They are copies: `/protolab update` refreshes them. If the impeccable
+`protosDir` is edited). They are copies: `/design-prototype update` refreshes them. If the impeccable
 plugin is enabled in Claude Code, `protolab-skills` tells you to disable it, so each command exists
 once.
 
@@ -161,7 +173,7 @@ once.
 
 Commit `package.json`, `package-lock.json`, `protolab.config.json`, the manifest, the pages and
 `.claude/`. Then, in Claude Code opened on the project: "new proto for the reading list", or
-`/protolab create`. Once per project, `/impeccable init` writes `PRODUCT.md` from your brief and
+`/design-prototype create`. Once per project, `/impeccable init` writes `PRODUCT.md` from your brief and
 `/impeccable document` writes `DESIGN.md` from your code; the design commands read both.
 
 ## Use
@@ -176,7 +188,8 @@ npx protolab-skills                                            # skills into .cl
 `protolab-check` evaluates the manifest (Node 22.6+ with type stripping) and lists every error at
 once, in manifest order: unique kebab-case slugs, keys and ids, a default among the values, a
 `load` on every value of a structural axis and on none of a state axis, non-empty step labels,
-an existing proto folder and brief, `offDs` only with a declared allow-list. Exit code 1 when
+an existing proto folder and brief, `offDs` only with a declared allow-list; and the `tools` of
+the config, named and listed once. Exit code 1 when
 anything is wrong, no warnings.
 
 **Adding a variant is a sentence to Claude Code**, in a session opened on your project: "on the
@@ -245,7 +258,7 @@ Read and close comments from the terminal: `vercel comments --json`,
 
 ## Staying up to date
 
-Ask Claude Code "update protolab" (or `/protolab update`). It notes the commit you are on, runs
+Ask Claude Code "update protolab" (or `/design-prototype update`). It notes the commit you are on, runs
 `npm run update:protolab`, tells you what changed from the changelog, proposes the migrations it
 asks for, and proposes the commit. The rest of this section is what it does.
 
@@ -284,7 +297,7 @@ authors do not follow its development.
 
 ## Copied skills
 
-`skills/impeccable`, `agents/` and `skills/protolab/reference/worst-case.md` are copies of other
+`skills/impeccable`, `agents/` and `skills/design-prototype/reference/worst-case.md` are copies of other
 repos, pinned in `UPSTREAM.json` and adjusted here. To follow them:
 
 ```bash
@@ -303,7 +316,7 @@ a PR. Hosts get it with `npm run update:protolab`.
 | `src/` | the engine. Edited here only; consumers never patch it in `node_modules` |
 | `bin/` | `protolab-init`, `protolab-new`, `protolab-check`, `protolab-skills` |
 | `test/` | `bin.test.mjs` (node:test) and `smoke.spec.ts` (Playwright) |
-| `skills/` | the agent skills, copied into consumers by `protolab-skills`: `protolab` (its commands in `reference/`) and `impeccable`, a pinned copy (below) |
+| `skills/` | the agent skills, copied into consumers by `protolab-skills`: `design-prototype` (its commands in `reference/`) and `impeccable`, a pinned copy (below) |
 | `agents/` | impeccable's subagents, copied into consumers' `.claude/agents/` |
 | `UPSTREAM.json`, `scripts/upstream.mjs` | the files copied from other repos and their pinned commits; `npm run upstream` |
 | `rules/` | `proto.md`, what a proto is and respects; installed into consumers' `.claude/rules/` by `protolab-skills`, with `paths` set from `protosDir` |
@@ -334,5 +347,5 @@ the Chromium that Playwright finds on the machine (`npx playwright install chrom
 MIT, except the copied files listed in `UPSTREAM.json`: `skills/impeccable/` and `agents/` come
 from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, `LICENSE` and
 `NOTICE.md` in that folder, changes in `CHANGES.md`); its motion references and
-`skills/protolab/reference/worst-case.md` come from
+`skills/design-prototype/reference/worst-case.md` come from
 [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT), with their notice.

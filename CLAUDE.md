@@ -68,7 +68,7 @@ back when someone else installs the package (tags `v0.1.0` to `v0.3.0` stay as h
 - `README.md`: install, use, comments, staying up to date, layout.
 - `docs/adr/`: one short ADR per decision; a reversal is a new ADR that supersedes the old one.
 - `rules/proto.md`: what a proto is and respects; shipped to hosts by `protolab-skills`.
-- `skills/protolab/`, `skills/impeccable/`: what the agent does in a host (`SKILL.md` routes,
+- `skills/design-prototype/`, `skills/impeccable/`: what the agent does in a host (`SKILL.md` routes,
   `reference/<command>.md` holds each command); `.claude/skills/`: the engineering skills used in
   this repo (review, PR feedback, config audit, artefact definition).
 - `UPSTREAM.json`: the files copied from other repos (`skills/impeccable`, `agents/`,
