@@ -91,11 +91,11 @@ structure and its data (`/design-prototype <command>`). Each request has one com
 | Data: volumes, roles, worst-case content | `/design-prototype scenarios` |
 | The components a proto may use | `/design-prototype ds` |
 | The product context and the visual language, once per project | `impeccable init` (`PRODUCT.md`, from the brief), `impeccable document` (`DESIGN.md`) |
-| A critique, an audit, a polish; too busy, too bland; spacing, type, colour, wording, edge cases, sizes | `impeccable critique`, `audit`, `polish`, `distill`, `quieter`, `bolder`, `layout`, `typeset`, `colorize`, `clarify`, `harden`, `adapt` |
+| A critique, an audit, a polish; too busy, too bland; spacing, type, colour, wording, edge cases, sizes | `impeccable critique`, `audit`, `polish`, `distill`, `quieter`, `layout`, `typeset`, `colorize`, `clarify`, `harden`, `adapt` |
 | Build a motion, review one | `impeccable animate`, `impeccable review-motion` |
 
 - Their edits follow the rules above: the host's components, utility classes and tokens. A new
-  colour, font, shadow or keyframes is custom CSS, to ask before writing; `bolder`, `colorize`
+  colour, font, shadow or keyframes is custom CSS, to ask before writing; `colorize`
   and `typeset` stay within the host's tokens unless the user agrees.
 - A finding on a design-system component is reported, not fixed in the proto: the component is
   not copied to change it.

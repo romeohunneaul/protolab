@@ -1,9 +1,9 @@
 ---
 name: impeccable
-description: "Use when the user wants to design, redesign, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects, and for building or reviewing motion. Not for backend-only or non-UI tasks, nor for the variants, approaches or data scenarios of a lab proto (design-prototype)."
+description: "Use when the user wants to design, redesign, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making loud UI quieter, and for building or reviewing motion. Not for backend-only or non-UI tasks, nor for the variants, approaches or data scenarios of a lab proto (design-prototype)."
 version: 4.7.1
 user-invocable: true
-argument-hint: "[audit|critique|review-motion · animate|bolder|colorize|delight|layout|overdrive|quieter|typeset · adapt|clarify|distill · harden|onboard|optimize|polish · init|document|extract] [target]"
+argument-hint: "[audit|critique|review-motion · animate|colorize|layout|quieter|typeset · adapt|clarify|distill · harden|optimize|polish · init|document|extract] [target]"
 license: Apache 2.0
 ---
 
@@ -51,17 +51,13 @@ Choose the mode from the requested surface, not the product, and persist it only
 | `audit [target]` | Evaluate | Technical quality checks (a11y, perf, responsive) | [reference/audit.md](reference/audit.md) · native: [reference/audit.native.md](reference/audit.native.md) |
 | `review-motion [target]` | Evaluate | Strict review of animation and motion code | [reference/review-motion.md](reference/review-motion.md) |
 | `polish [target]` | Refine | Final quality pass before shipping | [reference/polish.md](reference/polish.md) |
-| `bolder [target]` | Refine | Amplify safe or bland designs | [reference/bolder.md](reference/bolder.md) |
 | `quieter [target]` | Refine | Tone down aggressive or overstimulating designs | [reference/quieter.md](reference/quieter.md) |
 | `distill [target]` | Refine | Strip to essence, remove complexity | [reference/distill.md](reference/distill.md) |
 | `harden [target]` | Refine | Production-ready: errors, i18n, edge cases | [reference/harden.md](reference/harden.md) |
-| `onboard [target]` | Refine | Design first-run flows, empty states, activation | [reference/onboard.md](reference/onboard.md) |
 | `animate [target]` | Enhance | Add purposeful animations and motion | [reference/animate.md](reference/animate.md) |
 | `colorize [target]` | Enhance | Add strategic color to monochromatic UIs | [reference/colorize.md](reference/colorize.md) |
 | `typeset [target]` | Enhance | Improve typography hierarchy and fonts | [reference/typeset.md](reference/typeset.md) |
 | `layout [target]` | Enhance | Fix spacing, rhythm, and visual hierarchy | [reference/layout.md](reference/layout.md) |
-| `delight [target]` | Enhance | Add personality and memorable touches | [reference/delight.md](reference/delight.md) |
-| `overdrive [target]` | Enhance | Push past conventional limits | [reference/overdrive.md](reference/overdrive.md) |
 | `clarify [target]` | Fix | Improve UX copy, labels, and error messages | [reference/clarify.md](reference/clarify.md) |
 | `adapt [target]` | Fix | Adapt for different devices and screen sizes | [reference/adapt.md](reference/adapt.md) · native: [reference/adapt.native.md](reference/adapt.native.md) |
 | `optimize [target]` | Fix | Diagnose and fix UI performance | [reference/optimize.md](reference/optimize.md) |
@@ -74,6 +70,7 @@ Routing:
 - **Otherwise:** treat the request as general design work. Missing PRODUCT.md routes a new surface or replacement world through init, then new-work; a narrow refinement of existing code proceeds on the incumbent implementation as `impeccable context` directs, offering init afterward rather than blocking on it.
 - `teach` aliases `init`. A request to frame a feature before any design goes to the product brief, not to a command here.
 - In a project with a lab (`protolab.config.json`), the variants, competing approaches and data scenarios of a proto are design-prototype's (`/design-prototype variant`, `/design-prototype diverge`, `/design-prototype scenarios`); a design edit on a proto follows `.claude/rules/proto.md`, read before the edit.
+- In protolab, the shipped subagents are not installed: where a reference says to spawn the asset producer, the finish reviewer or the documenter, run that role in the current thread from [reference/degraded/](reference/degraded/) (`asset-producer.md`, `finish-reviewer.md`, `documenter.md`), and disclose it in one line at finish.
 
 After init writes PRODUCT.md, resume without rerunning `impeccable context`; init loads the native platform reference itself when the platform it recorded is `ios`, `android`, or `adaptive`.
 

@@ -16,7 +16,8 @@ const root = process.cwd();
 const lockPath = join(root, "UPSTREAM.json");
 const lock = JSON.parse(readFileSync(lockPath, "utf8"));
 const apply = process.argv.includes("--apply");
-const git = (args) => execFileSync("git", args, { stdio: ["ignore", "pipe", "pipe"] });
+// A copied file can pass 1 MB (the font index): raise the default output buffer.
+const git = (args) => execFileSync("git", args, { stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
 const github = (repo) => /^[\w.-]+\/[\w.-]+$/.test(repo);
 const url = (repo) => (github(repo) ? `https://github.com/${repo}.git` : repo);
 const owned = new Set(lock.copies.map((c) => c.to));

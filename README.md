@@ -163,9 +163,10 @@ that returns `null` in production. The package stays free of that dependency.
 npx protolab-skills
 ```
 
-It copies `design-prototype` and `impeccable` into `.claude/skills/`, impeccable's subagents into
-`.claude/agents/`, and the proto rule into `.claude/rules/proto.md` (loaded when a file under
-`protosDir` is edited). They are copies: `/design-prototype update` refreshes them. If the impeccable
+It copies `design-prototype` and `impeccable` into `.claude/skills/`, and the proto rule into
+`.claude/rules/proto.md` (loaded when a file under `protosDir` is edited). The copy of impeccable
+keeps what a business screen needs: `bolder`, `overdrive`, `delight` and `onboard` are removed, and
+its subagents are not installed (ADR 0012). They are copies: `/design-prototype update` refreshes them. If the impeccable
 plugin is enabled in Claude Code, `protolab-skills` tells you to disable it, so each command exists
 once.
 
@@ -182,7 +183,7 @@ Commit `package.json`, `package-lock.json`, `protolab.config.json`, the manifest
 npx protolab-init                                              # once: wire the lab
 npx protolab-new <slug> "<Name>" "<Author>" "<Description>"   # scaffold + register
 npx protolab-check                                             # validate the manifest against the contract
-npx protolab-skills                                            # skills into .claude/skills/, subagents into .claude/agents/, proto rules into .claude/rules/
+npx protolab-skills                                            # skills into .claude/skills/, proto rules into .claude/rules/
 ```
 
 `protolab-check` evaluates the manifest (Node 22.6+ with type stripping) and lists every error at
@@ -297,8 +298,8 @@ authors do not follow its development.
 
 ## Copied skills
 
-`skills/impeccable`, `agents/` and `skills/design-prototype/reference/worst-case.md` are copies of other
-repos, pinned in `UPSTREAM.json` and adjusted here. To follow them:
+`skills/impeccable` and `skills/design-prototype/reference/worst-case.md` are copies of other repos,
+pinned in `UPSTREAM.json` and adjusted here. To follow them:
 
 ```bash
 npm run upstream              # which sources have newer commits, with a compare link
@@ -317,7 +318,6 @@ a PR. Hosts get it with `npm run update:protolab`.
 | `bin/` | `protolab-init`, `protolab-new`, `protolab-check`, `protolab-skills` |
 | `test/` | `bin.test.mjs` (node:test) and `smoke.spec.ts` (Playwright) |
 | `skills/` | the agent skills, copied into consumers by `protolab-skills`: `design-prototype` (its commands in `reference/`) and `impeccable`, a pinned copy (below) |
-| `agents/` | impeccable's subagents, copied into consumers' `.claude/agents/` |
 | `UPSTREAM.json`, `scripts/upstream.mjs` | the files copied from other repos and their pinned commits; `npm run upstream` |
 | `rules/` | `proto.md`, what a proto is and respects; installed into consumers' `.claude/rules/` by `protolab-skills`, with `paths` set from `protosDir` |
 | `examples/next/` | a minimal Next app wired to the local engine (`file:../..`): edits in `src/` show live |
@@ -344,8 +344,8 @@ the Chromium that Playwright finds on the machine (`npx playwright install chrom
 
 ## License
 
-MIT, except the copied files listed in `UPSTREAM.json`: `skills/impeccable/` and `agents/` come
-from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, `LICENSE` and
+MIT, except the copied files listed in `UPSTREAM.json`: `skills/impeccable/` comes from
+[pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, `LICENSE` and
 `NOTICE.md` in that folder, changes in `CHANGES.md`); its motion references and
 `skills/design-prototype/reference/worst-case.md` come from
 [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT), with their notice.

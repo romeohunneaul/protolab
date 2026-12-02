@@ -1,7 +1,7 @@
 # Update protolab
 
 The host follows the `main` branch of the package. An update moves the commit pinned in
-`package-lock.json`, recopies the skills, the subagents and the proto rule into `.claude/`, checks
+`package-lock.json`, recopies the skills and the proto rule into `.claude/`, checks
 the manifest, and applies the migrations the changelog asks for. Nothing is committed without the
 user.
 
@@ -23,7 +23,7 @@ offer to add it:
 npm i -D @romeohunneaul/protolab@github:romeohunneaul/protolab && npx protolab-skills && npx protolab-check
 ```
 
-Read the output: a `✗ removed` line is a skill the package no longer ships (or renamed); a `!` line is for the
+Read the output: a `✗ removed` line is a skill or a subagent the package no longer ships (or renamed); a `!` line is for the
 user (an impeccable plugin to disable); a `protolab-check` error is a migration to make (step 4).
 
 ## 3. What changed
@@ -57,9 +57,21 @@ The skill was `protolab` until 0.4.0. When step 2 printed `✗ removed .claude/s
   servers the skill checks at the start of a session.
 - This session still knows the old skill: a new session loads `/design-prototype`.
 
+### Impeccable without its subagents (0.5.0)
+
+When step 2 printed `✗ removed .claude/agents/impeccable-…`, the list also holds:
+
+- Commit the removed `.claude/agents/impeccable-asset-producer.md`,
+  `impeccable-finish-reviewer.md` and `impeccable-documenter.md`. If `.claude/agents/` is left
+  empty, it goes too.
+- `/impeccable bolder`, `overdrive`, `delight` and `onboard` are gone. In the host's own prompts and
+  docs, outside the copied skills, a mention of them points to what remains: `colorize`, `typeset`
+  or `layout` for a bland screen, `harden` for empty states; search with
+  `git grep -nE "impeccable (bolder|overdrive|delight|onboard)"`.
+
 ## 5. After
 
-1. Propose the commit: `package.json`, `package-lock.json`, `.claude/skills/`, `.claude/agents/`,
+1. Propose the commit: `package.json`, `package-lock.json`, `.claude/skills/`, `.claude/agents/` (subagents removed),
    `.claude/rules/proto.md`, and the files the migrations changed. Every clone then runs the same
    engine.
 2. If the session still shows the commands of before the update, a new session loads the new

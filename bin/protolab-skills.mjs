@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-// Copy the agent skills into the host project's .claude/skills/ (design-prototype, and impeccable for the
-// design pass), impeccable's subagents into .claude/agents/, and the proto conventions into
-// .claude/rules/proto.md. A skill folder is replaced whole, so a file removed from the package
-// goes away, and the skills the package no longer ships are removed. Re-run after upgrading the
-// package.
+// Copy the agent skills into the host project's .claude/skills/ (design-prototype, and impeccable for
+// the design pass), and the proto conventions into .claude/rules/proto.md. A skill folder is
+// replaced whole, so a file removed from the package goes away, and the skills and subagents the
+// package no longer ships are removed. Re-run after upgrading the package.
 //
 // Usage: protolab-skills
 
@@ -33,12 +32,13 @@ for (const skill of readdirSync(src)) {
   console.log(`${existed ? "↻ updated" : "✓ installed"} .claude/skills/${skill}`);
 }
 
-const agents = join(root, ".claude", "agents");
-mkdirSync(agents, { recursive: true });
-for (const agent of readdirSync(join(pkg, "agents"))) {
-  const existed = existsSync(join(agents, agent));
-  cpSync(join(pkg, "agents", agent), join(agents, agent));
-  console.log(`${existed ? "↻ updated" : "✓ installed"} .claude/agents/${agent}`);
+// impeccable's subagents, installed up to 0.4.0, served only its new-work flow: impeccable runs
+// their roles in the thread (reference/degraded/).
+for (const old of ["impeccable-asset-producer", "impeccable-documenter", "impeccable-finish-reviewer"]) {
+  const file = join(root, ".claude", "agents", `${old}.md`);
+  if (!existsSync(file)) continue;
+  rmSync(file);
+  console.log(`✗ removed .claude/agents/${old}.md`);
 }
 
 // The proto conventions, loaded by Claude Code when a file under the protos dir is edited.

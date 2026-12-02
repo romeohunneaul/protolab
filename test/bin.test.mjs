@@ -90,10 +90,11 @@ test("protolab-skills copies the agent skills into .claude/skills/", () => {
     assert.ok(existsSync(join(host, ".claude/skills", s, "SKILL.md")), `${s} should be installed`);
     assert.match(first.out, new RegExp(`✓ installed \\.claude/skills/${s}`));
   }
-  for (const a of ["impeccable-asset-producer", "impeccable-documenter", "impeccable-finish-reviewer"]) {
-    assert.ok(existsSync(join(host, ".claude/agents", `${a}.md`)), `${a} should be installed`);
-  }
-  // A file left from an older copy goes away (the folder is replaced whole), and so does a retired skill.
+  assert.ok(!existsSync(join(host, ".claude/agents")), "no subagent is installed");
+  // A file left from an older copy goes away (the folder is replaced whole), and so does a retired
+  // skill or subagent.
+  mkdirSync(join(host, ".claude/agents"));
+  writeFileSync(join(host, ".claude/agents/impeccable-documenter.md"), "retired\n");
   writeFileSync(join(host, ".claude/skills/impeccable/reference/live.md"), "stale\n");
   for (const old of ["protolab-variant", "protolab"]) {
     mkdirSync(join(host, ".claude/skills", old));
@@ -106,6 +107,8 @@ test("protolab-skills copies the agent skills into .claude/skills/", () => {
     assert.match(second.out, new RegExp(`✗ removed \\.claude/skills/${old} \\(now /design-prototype\\)`));
     assert.ok(!existsSync(join(host, ".claude/skills", old)));
   }
+  assert.match(second.out, /✗ removed \.claude\/agents\/impeccable-documenter\.md/);
+  assert.ok(!existsSync(join(host, ".claude/agents/impeccable-documenter.md")));
 });
 
 test("protolab-skills warns when the impeccable plugin is enabled next to its copy", () => {

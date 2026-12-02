@@ -7,6 +7,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
+### Removed
+
+- `/impeccable bolder`, `overdrive`, `delight` and `onboard` (ADR 0012): they push a screen away
+  from the host's design system. `critique` and `audit` no longer recommend them.
+- impeccable's subagents `impeccable-asset-producer`, `impeccable-finish-reviewer` and
+  `impeccable-documenter`, used only by its `new-work` flow: impeccable runs their roles in the
+  thread. `protolab-skills` removes them from `.claude/agents/`.
+
+### Fixed
+
+- `npm run upstream -- --apply` stopped on a copied file over 1 MB (impeccable's font index).
+
+Existing hosts: `npm run update:protolab` removes the three files from `.claude/agents/`; commit
+the removal. A prompt or doc of the host that names one of the four commands points to
+`colorize`, `typeset`, `layout` or `harden` instead. Asked "update protolab", `/design-prototype
+update` lists both.
+
 ## [0.4.0] - 2026-12-01
 
 ### Added
