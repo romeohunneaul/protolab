@@ -1,6 +1,6 @@
 # 0008. Design skills: an adjusted copy of impeccable, pinned to its upstream
 
-Date: 2026-10-24 · Status: accepted
+Date: 2026-10-24 · Status: accepted · Its subagents are superseded by 0012
 
 ## Context
 
